@@ -24,13 +24,16 @@ jobs:
                   MYSQL_PASSWORD: superPassword
                   MYSQL_DATABASE: toohga
             - image: cimg/redis:8.12
+        environment:
+            PECL_REDIS_VERSION: 6.4.0RC3
+            PECL_XDEBUG_VERSION: 3.5.3
         steps:
             # Checkout branch
             - checkout
 
             # Manually install PHP extensions
             - run: |
-                  echo "" | sudo pecl install redis xdebug
+                  echo "" | sudo pecl install redis-${PECL_REDIS_VERSION} xdebug-${PECL_XDEBUG_VERSION}
 
             # Install Composer dependencies
             - restore_cache:
