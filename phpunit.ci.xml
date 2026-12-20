@@ -20,11 +20,12 @@
         </include>
     </source>
 
-    <coverage>
+    <!-- TODO: commented out as there is no supported Xdebug version at the moment -->
+    <!-- <coverage>
         <report>
             <html outputDirectory="coverage/coverage-report" />
         </report>
-    </coverage>
+    </coverage> -->
 
     <logging>
         <junit outputFile="test-results/phpunit/junit.xml" />
